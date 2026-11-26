@@ -41,13 +41,15 @@ git commit -uno \"$1\" \"$2\" -m \"Renamed $1 to $2\"; \
 #	http-url = !git config remote.origin.url | sed -E "s|^git@|https://|;s|(\.\w+):|\1/|"
 #	urls = "!gitURLs() { git config remote.origin.url | awk -F= /^remote.*\.url=/{print\$2}'; };gitURLs"
 #	http-url= "!gitHTTP_URL() { git config remote.origin.url | \sed -E "s|^git@|https://|;s|(\.\w+):|\1/|": };gitHTTP_URL"
-#[pager]
-#	diff = git diff --word-diff=plain --color -- "$@" | less # Shows the diff for all the changed files instead of that of "$@"
-#	show = git show --word-diff=plain --color -- "$@" | less
+[merge]
+	tool = vscode
 [pull]
 	rebase = false
 [push]
 	default = current
+#[pager]
+#	diff = git diff --word-diff=plain --color -- "$@" | less # Shows the diff for all the changed files instead of that of "$@"
+#	show = git show --word-diff=plain --color -- "$@" | less
 [safe]
 	directory = C:/ProgramData/scoop/buckets/main
 	directory = C:/ProgramData/scoop/buckets/versions
