@@ -42,7 +42,7 @@ git commit -uno \"$1\" \"$2\" -m \"Renamed $1 to $2\"; \
 #	urls = "!gitURLs() { git config remote.origin.url | awk -F= /^remote.*\.url=/{print\$2}'; };gitURLs"
 #	http-url= "!gitHTTP_URL() { git config remote.origin.url | \sed -E "s|^git@|https://|;s|(\.\w+):|\1/|": };gitHTTP_URL"
 [merge]
-	tool = kdiff3
+	tool = meld
 [pull]
 	rebase = false
 [push]
