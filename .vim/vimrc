@@ -1,5 +1,6 @@
 scriptencoding utf-8
 set mouse=
+syntax on
 set listchars=tab:»»
 if has("patch-7.4.710") | set listchars+=space:· | else | set listchars+=trail:· | endif
 set listchars+=eol:¶
@@ -8,7 +9,6 @@ set listchars+=nbsp:☠
 set title
 set nohls autoindent
 set noexpandtab tabstop=4 shiftwidth=4
-syntax on
 " set nocompatible # See https://askubuntu.com/a/353944/426176
 " set mouse=v " For Alpine Linux
 
