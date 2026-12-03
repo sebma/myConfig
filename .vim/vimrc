@@ -1,6 +1,7 @@
 scriptencoding utf-8
 set mouse=
 syntax on
+autocmd BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif "Remember last cursor position
 set listchars=tab:»»
 if has("patch-7.4.710") | set listchars+=space:· | else | set listchars+=trail:· | endif
 set listchars+=eol:¶
@@ -68,7 +69,6 @@ autocmd BufNewFile,BufRead *.octave set filetype=matlab
 autocmd BufNewFile,BufRead *.tikz set filetype=tex
 
 "autocmd StdinReadPost * set buftype=nofile
-autocmd BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif "Remember last cursor position
 autocmd FileType xml let &l:equalprg='xmllint --format --recover - 2>/dev/null' "Pretty print XML when '=G' is pressed
 "autocmd FileType html let &l:equalprg='xmllint --html --format --recover - 2>/dev/null' "Pretty print HTML when '=G' is pressed
 autocmd FileType yaml setlocal ts=2 sts=2 sw=2 expandtab
